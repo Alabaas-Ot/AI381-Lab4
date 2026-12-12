@@ -1,0 +1,38 @@
+# Lab 4 starter workflow, LOCAL path. Fill in the TODO steps.
+# Pull request and push: fmt, validate, a security scan and a plan of infra-local/.
+# Apply runs on your laptop (GitHub cannot reach your Docker), so there is no apply job here.
+# Using the Azure path instead? Use terraform.yml and delete this file.
+name: terraform-local
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["infra-local/**", ".github/workflows/terraform-local.yml"]
+  push:
+    branches: [main]
+    paths: ["infra-local/**", ".github/workflows/terraform-local.yml"]
+
+permissions:
+  contents: read
+  pull-requests: write   # post the plan as a comment
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra-local
+    env:
+      # terraform.tfvars is not committed, so CI passes the inputs as TF_VAR_ variables
+      TF_VAR_owner: ${{ github.repository_owner }}
+      TF_VAR_image: ghcr.io/<your-github-user>/<your-image-name>   # CHANGE
+      TF_VAR_image_tag: <short-commit-sha>                       # CHANGE
+    steps:
+      # TODO: check out the code (pin the action to a full commit SHA)
+      # TODO: install Terraform (hashicorp/setup-terraform, pinned to a commit SHA)
+      # TODO: terraform fmt -check
+      # TODO: terraform init
+      # TODO: terraform validate
+      # TODO: security scan of infra-local/ with Trivy (scan-type: config) or Checkov
+      # TODO: terraform plan, and on pull requests post the plan as a comment
+      - run: echo "Replace this step with the TODO steps above"
